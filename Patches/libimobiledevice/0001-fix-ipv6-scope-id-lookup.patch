@@ -1,0 +1,16 @@
+Upstream-Commit: dd242cb9106c22ccc9309e9c15b3e6b79b2a5ccf
+Upstream-Subject: socket: Remove greater-than check for scope_id since they might not be in order
+
+--- a/common/socket.c
++++ b/common/socket.c
+@@ -743,4 +742,0 @@
+-			if ((addr_in->sin6_scope_id > addr->sin6_scope_id) && (res >= 0)) {
+-				// use last valid scope id as we're past the requested scope id
+-				break;
+-			}
+@@ -756,5 +751,0 @@
+-		if ((addr_in->sin6_scope_id > addr->sin6_scope_id) && (res >= 0)) {
+-			// use last valid scope id as we're past the requested scope id
+-			break;
+-		}
+-
